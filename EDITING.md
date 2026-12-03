@@ -1,24 +1,34 @@
 # Editing the website
 
-Edit the HTML files directly:
-
-- `src/index.html`: homepage.
-- `src/map-editor.html`: map editor page.
-- `src/game-modes.html`: game modes page.
+The site is one page: edit `src/index.html`.
 
 Save while `npm run dev` is running to rebuild and refresh the browser. `dist` is generated output; make edits in `src`.
 
-The `<!-- SITE_HEADER -->` marker inserts the shared header. Edit its links in `scripts/navigation.mjs`. Pixel borders are added automatically during the build, so the source HTML stays easy to read.
+The `<!-- COMMUNITY_LINKS -->` marker inserts the icon buttons at the top right of the hero, and `<!-- FOOTER_LINKS -->` inserts smaller copies in the footer. Edit the list in `scripts/navigation.mjs`. `<!-- ICON discord -->` inserts one of the `src/assets/community-*.svg` icons. Pixel borders are added automatically during the build, so the source HTML stays easy to read.
 
-New HTML files in `src` are included in the build automatically. Add a navigation link in `scripts/navigation.mjs` when you want to expose a new page in the menu.
+New HTML files in `src` are included in the build automatically.
+
+## Hero video
+
+The hero plays a looping clip of a live bot round, recorded in the game with the promo camera:
+
+```
+tools/sandbox.sh --map=ski_lodge --players=24 --live --skip-hide --hunt=600 --botcam
+```
+
+Put three files in `src/assets`:
+
+- `hero.mp4`: the loop for desktop, H.264 with `-movflags +faststart` and no audio.
+- `hero-1080.mp4`: a smaller copy for screens up to 1000px wide.
+- `hero.jpg`: the poster, a frame from the clip. It shows while the video loads and for visitors who turn off motion.
 
 ## Website settings
 
 Edit `src/site-config.json`:
 
-- `steamButtonMode`: `"wishlist"` before release or `"buy"` after release. Updates every Steam button and footer link across all pages. Buy mode also removes the launch sentence.
+- `steamButtonMode`: `"soon"` while the Steam page is not public, `"wishlist"` once it is, or `"buy"` after release. Soon turns every Steam button into a "Wishlist soon" label that is not a link.
 - `steamUrl`: the Steam store URL for the game. Currently the placeholder Steam homepage.
-- `launchYear`: the year shown in the hero launch sentence. Currently 2027.
+- `launchYear`: the launch year mentioned in `llms.txt` before release. Currently 2027.
 - `siteUrl`: the live address of the site, ending in `/`. Used for canonical links, social previews, the sitemap and `llms.txt`.
 
 ## Search, social and AI crawlers
@@ -33,3 +43,12 @@ The build adds these automatically, so there is nothing to keep in sync by hand:
 The link preview image is `dist/assets/social-preview.jpg` (1200 × 630).
 
 `npm run dev` rebuilds and refreshes the browser when you save these settings. For production, run `npm run build`, then commit and push to `main`.
+
+## Feature scenes
+
+Each of the three feature sections has a full-width film behind it. Replace these files in `src/assets` with clips of the same names (8 to 15 seconds, looping, no audio):
+
+- `feature-hide.mp4` and its poster `feature-hide.jpg`.
+- `feature-hunt.mp4` and its poster `feature-hunt.jpg`.
+
+The map editor section uses `map-editor.png`. To give it a film too, swap the `<img>` for a `<video>` like the other two and add the files to the list in `scripts/build.mjs`.

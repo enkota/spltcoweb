@@ -2,7 +2,7 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pixelSurfaces } from './pixel-surfaces.mjs';
-import { siteHeader } from './navigation.mjs';
+import { pageParts } from './navigation.mjs';
 import { applySiteSettings } from './site-settings.mjs';
 import { crawlerFiles, seoHead } from './seo.mjs';
 mkdirSync('dist', { recursive: true });
@@ -12,10 +12,11 @@ for (const file of readdirSync('dist')) {
   if (file.endsWith('.html') && !pages.includes(file)) rmSync(`dist/${file}`);
 }
 mkdirSync('dist/downloads', { recursive: true });
-for (const file of ['blocks-import.png', 'props-import.png', 'assets-import.png', 'decals-placement.png']) copyFileSync(`src/assets/${file}`, `dist/assets/${file}`);
+// The hero and feature films and their posters (recorded in game; see EDITING.md).
+for (const file of ['hero.mp4', 'hero-1080.mp4', 'hero.jpg', 'feature-hide.mp4', 'feature-hide.jpg', 'feature-hunt.mp4', 'feature-hunt.jpg', 'feature-modes.mp4', 'feature-modes.jpg', 'feature-build.mp4', 'feature-build.jpg']) copyFileSync(`src/assets/${file}`, `dist/assets/${file}`);
 copyFileSync('src/downloads/splatico.js', 'dist/downloads/splatico.js');
 for (const file of pages) {
-  const html = applySiteSettings(readFileSync(`src/${file}`, 'utf8').replace('<!-- SITE_HEADER -->', siteHeader(file)));
+  const html = applySiteSettings(pageParts(readFileSync(`src/${file}`, 'utf8')));
   writeFileSync(`dist/${file}`, pixelSurfaces(html.replace('</head>', `${seoHead(file, html)}</head>`)));
 }
 for (const [file, content] of Object.entries(crawlerFiles(pages))) {

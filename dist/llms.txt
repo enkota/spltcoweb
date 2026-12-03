@@ -15,9 +15,7 @@ The built-in voxel map editor lets players build maps, import custom blocks, pro
 
 ## Pages
 
-- [Home](https://splaticogame.com/): overview of the game, screenshots, game modes, chaos events, the map editor and community links.
-- [Game modes](https://splaticogame.com/game-modes.html): rules for Infection, Last Stand, Rush and VIP.
-- [Map editor](https://splaticogame.com/map-editor.html): building voxel maps, importing custom content and sharing maps on Steam Workshop.
+- [Home](https://splaticogame.com/): overview of the game, the map editor, Steam Workshop and community links.
 
 ## Press
 

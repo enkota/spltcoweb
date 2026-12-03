@@ -15,7 +15,7 @@ const types = {
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.ttf': 'font/ttf', '.zip': 'application/zip',
-  '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.xml': 'application/xml; charset=utf-8',
+  '.mp4': 'video/mp4', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.xml': 'application/xml; charset=utf-8',
 };
 let version = Date.now();
 let build;
@@ -99,7 +99,25 @@ const server = createServer(async (request, response) => {
       body = Buffer.from(body.toString().replace('</body>',
         `<script src="/__dev/reload.js?v=${version}"></script></body>`));
     }
-    response.writeHead(200, { 'Content-Type': types[extension] || 'application/octet-stream' });
+    const type = types[extension] || 'application/octet-stream';
+    // Safari only plays video when the server answers byte-range requests.
+    const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range || '');
+    if (range && (range[1] || range[2])) {
+      const size = body.length;
+      let start = range[1] ? Number(range[1]) : size - Number(range[2]);
+      let end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+      start = Math.max(0, start);
+      if (start > end || start >= size) {
+        response.writeHead(416, { 'Content-Range': `bytes */${size}` });
+        return response.end();
+      }
+      response.writeHead(206, {
+        'Content-Type': type, 'Accept-Ranges': 'bytes',
+        'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1,
+      });
+      return response.end(request.method === 'HEAD' ? undefined : body.subarray(start, end + 1));
+    }
+    response.writeHead(200, { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Length': body.length });
     response.end(request.method === 'HEAD' ? undefined : body);
   } catch (error) {
     response.writeHead(error.code === 'ENOENT' || error.code === 'ENOTDIR' ? 404 : 400);

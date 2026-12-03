@@ -15,9 +15,7 @@ The built-in voxel map editor lets players build maps, import custom blocks, pro
 
 ## Pages
 
-- [Home]({{SITE_URL}}): overview of the game, screenshots, game modes, chaos events, the map editor and community links.
-- [Game modes]({{SITE_URL}}game-modes.html): rules for Infection, Last Stand, Rush and VIP.
-- [Map editor]({{SITE_URL}}map-editor.html): building voxel maps, importing custom content and sharing maps on Steam Workshop.
+- [Home]({{SITE_URL}}): overview of the game, the map editor, Steam Workshop and community links.
 {{STEAM_LINK}}
 
 ## Press

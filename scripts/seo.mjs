@@ -5,8 +5,8 @@ import { applySiteSettings, config, escapeHtml } from './site-settings.mjs';
 const siteUrl = config.siteUrl;
 const pageUrl = file => file === 'index.html' ? siteUrl : new URL(file, siteUrl).href;
 const assetUrl = file => new URL(`assets/${file}`, siteUrl).href;
-// The placeholder steamUrl is the Steam homepage; only advertise a real store page.
-const steamPage = new URL(config.steamUrl).pathname.length > 1 ? config.steamUrl : null;
+// The placeholder steamUrl is the Steam homepage; only advertise a real, public store page.
+const steamPage = config.steamButtonMode !== 'soon' && new URL(config.steamUrl).pathname.length > 1 ? config.steamUrl : null;
 const socialImage = { src: assetUrl('social-preview.jpg'), width: 1200, height: 630, alt: 'Splatico swimming pool map with props hidden around the pool' };
 
 const pageText = (html, pattern) => html.match(pattern)?.[1].replace(/\s+/g, ' ').trim() ?? '';
