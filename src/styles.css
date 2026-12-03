@@ -549,17 +549,22 @@ a:focus-visible {
     background: #121116;
   }
   /* The panel sits flush above the copy, so no parallax drift here. */
+  /* Clipped, so the film's arrival zoom cannot spill below the panel. Safari
+     can leave that spill painted after the zoom ends, until the next repaint. */
   .scene-media {
     inset: 0 -2px auto;
     height: var(--panel);
+    overflow: hidden;
     transform: none !important;
   }
+  /* Runs a few pixels past the panel, solid at the bottom, so no film edge
+     shows at the seam while the frame is scaled. */
   .scene::after,
   .scene-right::after {
     inset: auto 0;
     top: 0;
-    height: calc(var(--panel) + 1px);
-    background: linear-gradient(0deg, #121116 0%, #12111600 40%);
+    height: calc(var(--panel) + 6px);
+    background: linear-gradient(0deg, #121116 0, #121116 6px, #12111600 40%);
   }
   .scene-copy {
     gap: 12px;
