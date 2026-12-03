@@ -615,10 +615,10 @@ a:focus-visible {
     gap: 22px;
   }
 
-  /* Phones: a shorter hero so the next section peeks in. */
+  /* Phones: just short of the screen, so the next section's top edge peeks in. */
   .hero {
-    height: calc(86svh - var(--float));
-    min-height: 520px;
+    height: calc(95svh - var(--float));
+    min-height: 600px;
     padding-bottom: 40px;
   }
   .end {
